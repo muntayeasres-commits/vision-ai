@@ -1,8 +1,8 @@
-\# VisionAI — AI-Powered Business Management System
+﻿# VisionAI — AI-Powered Business Management System
 
 
 
-VisionAI is a Python-based business management application designed to help small businesses manage inventory, record sales, monitor financial performance, and interact with business data through an AI assistant.
+**VisionAI** is a Python-based business management application designed to help small businesses manage inventory, record sales, monitor financial performance, and interact with business data through an AI assistant.
 
 
 
@@ -10,133 +10,135 @@ It combines Streamlit, SQLite, and Google's Gemini API to provide business manag
 
 
 
-\## Features
+## Features
 
 
 
-\### Business Management
+### Business Management
 
-\- Business-specific workspaces.
+- Business-specific workspaces.
 
-\- User authentication and session management.
+- User authentication and session management.
 
-\- Role-based access for owners, managers, and employees.
-
-
-
-\### Inventory Management
-
-\- Add and manage products.
-
-\- Track product quantities and prices.
-
-\- Restock existing products.
-
-\- Prevent duplicate product entries.
+- Role-based access for owners, managers, and employees.
 
 
 
-\### Sales Management
+### Inventory Management
 
-\- Record sales.
+- Add and manage products.
 
-\- Automatically update inventory after sales.
+- Track product quantities and prices.
 
-\- Maintain business-specific sales records.
+- Restock existing products.
 
-
-
-\### Business Analytics
-
-\- Monitor revenue and gross profit.
-
-\- Track total sales.
-
-\- Calculate average transaction value.
-
-\- Identify best-selling and least-selling products.
-
-\- Analyze revenue over time.
-
-\- Restrict financial metrics to authorized roles.
+- Prevent duplicate product entries.
 
 
 
-\### AI Business Assistant
+### Sales Management
 
-\- Ask questions about business data using natural language.
+- Record sales.
 
-\- Retrieve inventory and sales information.
+- Automatically update inventory after sales.
 
-\- Analyze business performance.
-
-\- Support English, Amharic, Afaan Oromoo, and Tigrinya.
+- Maintain business-specific sales records.
 
 
 
-\## Technology Stack
+### Business Analytics
 
-\- Python 3.12
+- Monitor revenue and gross profit.
 
-\- Streamlit
+- Track total sales.
 
-\- SQLite
+- Calculate average transaction value.
 
-\- Google Gemini API
+- Identify best-selling and least-selling products.
 
-\- Pandas
+- Analyze revenue over time.
 
-\- Pillow
-
-\- Streamlit Cookies Controller
+- Restrict financial metrics to authorized roles.
 
 
 
-\## Project Structure
+### AI Business Assistant
+
+- Ask questions about business data using natural language.
+
+- Retrieve inventory and sales information.
+
+- Analyze business performance.
+
+- Support English, Amharic, Afaan Oromoo, and Tigrinya.
+
+
+
+## Technology Stack
+
+
+
+- Python 3.12
+
+- Streamlit
+
+- SQLite
+
+- Google Gemini API
+
+- Pandas
+
+- Pillow
+
+- Streamlit Cookies Controller
+
+
+
+## Project Structure
 
 
 
 ```text
 
-vision\_ai\_copilot/
+vision_ai_copilot/
 
-├── app.py
+â”œâ”€â”€ app.py
 
-├── requirements.txt
+â”œâ”€â”€ requirements.txt
 
-├── README.md
+â”œâ”€â”€ README.md
 
-├── .gitignore
+â”œâ”€â”€ .gitignore
 
-└── src/
+â””â”€â”€ src/
 
-&#x20;   ├── ai\_engine.py
+&#x20;   â”œâ”€â”€ ai_engine.py
 
-&#x20;   └── database.py
+&#x20;   â””â”€â”€ database.py
 
 ```
 
 
 
-\## Installation (Windows)
+## Installation (Windows)
 
 
 
-\### 1. Clone the repository
+### 1. Clone the repository
 
 
 
 ```bash
 
-git clone YOUR\_GITHUB\_REPOSITORY\_URL
+git clone https://github.com/muntayeasres-commits/vision-ai.git
 
-cd vision\_ai\_copilot
+cd vision-ai
 
 ```
 
 
 
-\### 2. Create a virtual environment
+### 2. Create a virtual environment
 
 
 
@@ -148,7 +150,7 @@ python -m venv .venv
 
 
 
-\### 3. Activate the environment
+### 3. Activate the environment
 
 
 
@@ -160,7 +162,7 @@ python -m venv .venv
 
 
 
-\### 4. Install dependencies
+### 4. Install dependencies
 
 
 
@@ -172,23 +174,31 @@ python -m pip install -r requirements.txt
 
 
 
-\## Configure Google Gemini API
+## Configure Google Gemini API
 
 
 
-Create a folder named `.streamlit` inside `vision\_ai\_copilot`, then create a file named `secrets.toml` inside it. Add your key like this (never commit real keys to GitHub):
+Create a folder named `.streamlit` inside the project directory, then create a file named `secrets.toml` inside it.
+
+
+
+Add your Gemini API key:
 
 
 
 ```toml
 
-GEMINI\_API\_KEY = "your\_gemini\_api\_key\_here"
+GEMINI_API_KEY = "your_gemini_api_key_here"
 
 ```
 
 
 
-\## Run the Application
+Never publish your actual API key or commit `secrets.toml` to GitHub.
+
+
+
+## Run the Application
 
 
 
@@ -204,11 +214,11 @@ streamlit run app.py
 
 
 
-\## Author
+## Author
 
 
 
-\*\*Asres Muntaye\*\*
+**Asres Muntaye**
 
 
 
@@ -217,4 +227,3 @@ Python Developer | AI Student
 
 
 GitHub: https://github.com/muntayeasres-commits
-

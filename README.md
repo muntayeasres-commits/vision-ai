@@ -99,23 +99,14 @@ It combines Streamlit, SQLite, and Google's Gemini API to provide business manag
 
 
 ```text
-
 vision_ai_copilot/
-
-â”œâ”€â”€ app.py
-
-â”œâ”€â”€ requirements.txt
-
-â”œâ”€â”€ README.md
-
-â”œâ”€â”€ .gitignore
-
-â””â”€â”€ src/
-
-&#x20;   â”œâ”€â”€ ai_engine.py
-
-&#x20;   â””â”€â”€ database.py
-
+|-- app.py
+|-- requirements.txt
+|-- README.md
+|-- .gitignore
+|-- src/
+    |-- ai_engine.py
+    |-- database.py
 ```
 
 

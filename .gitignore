@@ -1,0 +1,34 @@
+# Secrets and credentials
+.streamlit/secrets.toml
+.env
+.env.*
+demo_credentials.txt
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Python virtual environment
+asres/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Backup files
+app_backup.py
+app_before_*.py
+database_before_*.py
+
+# Development and debugging scripts
+check_tables.py
+cookie_test.py
+database_test.py
+test_revenue.py
+test_sales.py
+
+# Streamlit cache
+.streamlit/

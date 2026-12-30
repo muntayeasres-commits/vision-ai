@@ -6,6 +6,7 @@ demo_credentials.txt
 
 # Database files
 *.db
+!data/test_vision_ai.db
 *.sqlite
 *.sqlite3
 

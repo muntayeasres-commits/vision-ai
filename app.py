@@ -13,6 +13,7 @@ from src.database import (
     get_user_business_role,
     get_business_products,
     add_sale,
+    get_sales_history,
     get_total_revenue,
     get_total_profit,
     get_total_sales,
@@ -39,7 +40,7 @@ from src.ai_engine import get_ai_response
 
 st.set_page_config(
     page_title="VisionAI | Enterprise Console",
-    page_icon="🤖",
+    page_icon="\U0001F916",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -674,7 +675,7 @@ if st.session_state["user"] is None:
             padding: 1.6rem 1.8rem;
         ">
             <div style="font-size: 1.7rem; font-weight: 800; color: #16191F;">
-                🤖 VisionAI
+                \U0001F916 VisionAI
             </div>
             <div style="
                 color: #545B64;
@@ -786,7 +787,7 @@ with st.sidebar:
 
     st.markdown(
         """
-        <div class="sidebar-brand">🤖 VisionAI</div>
+        <div class="sidebar-brand">\U0001F916 VisionAI</div>
         <div class="sidebar-subtitle">ENTERPRISE CONSOLE</div>
         """,
         unsafe_allow_html=True,
@@ -865,21 +866,21 @@ with st.sidebar:
     role = str(st.session_state["business_role"]).lower()
 
     navigation_items = [
-        ("📊", "Dashboard"),
-        ("💬", "Chat Assistant"),
-        ("🧾", "Sales Management"),
-        ("📦", "Product Management"),
+        ("\U0001F4CA", "Dashboard"),
+        ("\U0001F4AC", "Chat Assistant"),
+        ("\U0001F9FE", "Sales Management"),
+        ("\U0001F4E6", "Product Management"),
     ]
 
     if role in ("owner", "manager"):
         navigation_items.append(
-            ("📈", "Data Analytics")
+            ("\U0001F4C8", "Data Analytics")
         )
 
     navigation_items.extend(
         [
-            ("📄", "Document Processing"),
-            ("🗄️", "Database Viewer"),
+            ("\U0001F4C4", "Document Processing"),
+            ("", "Database Viewer"),
         ]
     )
 
@@ -946,7 +947,7 @@ with st.sidebar:
     # Logout
     # Logout
     if st.button(
-        "↪  Sign out",
+        "Sign out",
         key="logout_button",
         use_container_width=True,
     ):
@@ -1299,7 +1300,7 @@ elif active_page == "Sales Management":
             product_labels = [
                 (
                     f'{item["product_name"]} '
-                    f'— {item["quantity"]:,.0f} available'
+                    f'- {item["quantity"]:,.0f} available'
                 )
                 for item in available_products
             ]
@@ -1554,6 +1555,39 @@ elif active_page == "Sales Management":
             st.session_state["sale_success_message"]
         )
 
+    # ============================================================
+    # SALES HISTORY
+    # ============================================================
+
+    st.markdown('<div class="section-heading">Sales History</div>', unsafe_allow_html=True)
+
+    try:
+        sales_history = get_sales_history(user_id, business_id, limit=50)
+
+        if sales_history:
+            history_data = [
+                {
+                    "Sale ID": sale[0],
+                    "Product": sale[1],
+                    "Quantity": sale[2],
+                    "Unit Price (ETB)": sale[3],
+                    "Total Amount (ETB)": sale[4],
+                    "Sale Date": sale[5],
+                }
+                for sale in sales_history
+            ]
+
+            st.dataframe(
+                history_data,
+                use_container_width=True,
+                hide_index=True,
+            )
+        else:
+            st.info("No sales have been recorded for this workspace yet.")
+
+    except Exception as error:
+        st.error(f"Could not load Sales History: {error}")
+
 # ============================================================
 # 11. PRODUCT MANAGEMENT
 # ============================================================
@@ -1571,7 +1605,7 @@ elif active_page == "Product Management":
     try:
         products = get_current_products()
 
-        # INVENTORY TABLE — ALL ROLES
+        # INVENTORY TABLE â€” ALL ROLES
         st.subheader("Current Inventory")
         if products:
             if role in ("owner", "manager"):
@@ -1605,7 +1639,7 @@ elif active_page == "Product Management":
         else:
             st.info("No products have been added to this workspace.")
 
-        # ADD AND RESTOCK — OWNERS AND MANAGERS ONLY
+        # ADD AND RESTOCK â€” OWNERS AND MANAGERS ONLY
         if role in ("owner", "manager"):
 
             st.divider()
@@ -1715,7 +1749,7 @@ elif active_page == "Product Management":
                                 "Product added successfully!"
                             )
 
-                            del st.session_state["pending_add_product"]
+                            st.session_state.pop("pending_add_product", None)
                             st.session_state.pop(f"product_name_{form_version}", None)
                             st.session_state.pop(f"product_quantity_{form_version}", None)
                             st.session_state.pop(f"buying_price_{form_version}", None)
@@ -1730,7 +1764,7 @@ elif active_page == "Product Management":
                             st.error(f"Could not add product: {error}")
                 with cancel_col:
                     if st.button("Cancel", key="cancel_add_product"):
-                        del st.session_state["pending_add_product"]
+                        st.session_state.pop("pending_add_product", None)
 
                         st.session_state.pop(f"product_name_{form_version}", None)
                         st.session_state.pop(f"product_quantity_{form_version}", None)
@@ -1824,11 +1858,11 @@ elif active_page == "Product Management":
                                 st.error(f"Could not restock product: {error}")
 
                     with cancel_col:
-                        if st.button("Cancel", key="cancel_add_product"):
-                            del st.session_state["pending_add_product"]
+                        if st.button("Back", key="back_restock"):
+                            st.session_state.pop("pending_restock", None)
 
-                            st.session_state["product_form_version"] = (
-                                st.session_state.get("product_form_version", 0) + 1
+                            st.session_state["restock_form_version"] = (
+                                st.session_state.get("restock_form_version", 0) + 1
                             )
 
                             st.rerun()
@@ -2069,14 +2103,14 @@ elif active_page == "Data Analytics":
                 show_kpi(
                     "Inventory Cost Value",
                     money(total_stock_cost),
-                    "Current quantity × buying price",
+                    "Current quantity x buying price",
                 )
 
             with stock_columns[1]:
                 show_kpi(
                     "Potential Sales Value",
                     money(total_potential_sales),
-                    "Current quantity × selling price",
+                    "Current quantity x selling price",
                 )
 
         else:
@@ -2204,6 +2238,7 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
 
 
 

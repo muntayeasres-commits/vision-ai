@@ -717,6 +717,17 @@ def add_sale(user_id, business_id, sale_date, items):
     finally:
         connection.close()
 
+def get_sales_history(user_id, business_id, limit=50):
+    connection = get_connection()
+    try:
+        if not user_has_business_role(user_id, business_id, ["owner", "manager", "employee"]):
+            raise PermissionError("You are not authorized to view sales for this business.")
+        result = connection.execute("""SELECT sales.sale_id, inventory.product_name, sale_items.quantity, sale_items.unit_selling_price, sale_items.quantity * sale_items.unit_selling_price, sales.sale_date FROM sales JOIN sale_items ON sales.sale_id = sale_items.sale_id AND sales.business_id = sale_items.business_id JOIN inventory ON sale_items.product_id = inventory.product_id AND sale_items.business_id = inventory.business_id WHERE sales.business_id = ? ORDER BY sales.sale_date DESC, sales.sale_id DESC LIMIT ?""", (business_id, limit))
+        return result.fetchall()
+    finally:
+        connection.close()
+
+
 def get_total_revenue(user_id, business_id):
     if not user_has_business_role(
         user_id, business_id, ['owner', 'manager']
